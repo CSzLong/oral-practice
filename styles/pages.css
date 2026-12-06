@@ -1,0 +1,369 @@
+/* 句式练习页 */
+.cards-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 600px) {
+  .cards-pair {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+.label {
+  font-size: 15px;
+  color: var(--sub);
+  margin-bottom: 8px;
+  letter-spacing: 1px;
+}
+
+.big {
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.25;
+  word-break: break-word;
+}
+
+.card-mid .big {
+  color: var(--main);
+}
+
+.note {
+  font-size: 20px;
+  color: var(--sub);
+  margin-top: 8px;
+  min-height: 1.3em;
+}
+
+.hide-notes .note,
+.hide-notes .word-note {
+  visibility: hidden;
+}
+
+/* 20词认读页 */
+.word-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 768px) {
+  .word-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (max-width: 500px) {
+  .word-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.word-tile {
+  background: var(--card);
+  border: 2px solid transparent;
+  border-radius: 16px;
+  padding: 20px 12px;
+  text-align: center;
+  box-shadow: var(--shadow-soft);
+  cursor: pointer;
+  user-select: none;
+  position: relative;
+  transition: all 0.15s;
+}
+
+.word-tile .idx {
+  position: absolute;
+  top: 8px;
+  left: 10px;
+  font-size: 13px;
+  color: var(--sub);
+}
+
+.word-tile .check-mark {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  font-size: 16px;
+  color: var(--green);
+  display: none;
+}
+
+.word-tile .word-main {
+  font-size: 26px;
+  font-weight: 700;
+  margin-top: 6px;
+  word-break: break-word;
+}
+
+.word-tile .word-note {
+  font-size: 15px;
+  color: var(--sub);
+  margin-top: 6px;
+  min-height: 1.2em;
+}
+
+.word-tile.done {
+  background: var(--green-light);
+  border-color: var(--green);
+}
+
+.word-tile.done .word-main {
+  color: var(--green);
+}
+
+.word-tile.done .check-mark {
+  display: block;
+}
+
+/* 单词拼写页 */
+.spell-prompt-chinese {
+  font-size: 34px;
+  font-weight: 700;
+  margin: 8px 0 4px;
+  color: var(--text);
+}
+
+.spell-sub {
+  font-size: 14px;
+  color: var(--sub);
+}
+
+.spell-slots {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 20px 0 10px;
+}
+
+.spell-slot {
+  width: 44px;
+  height: 52px;
+  border-radius: 12px;
+  border: 2px solid var(--line);
+  background: var(--surface-muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  font-weight: 700;
+  cursor: pointer;
+  user-select: none;
+}
+
+.spell-slot.active {
+  border-color: var(--main);
+  background: var(--main-light);
+  box-shadow: 0 0 0 2px rgba(79, 124, 255, 0.15);
+}
+
+.spell-slot.fixed-char {
+  background: var(--surface-soft);
+  border-color: #d6dce8;
+  color: var(--sub);
+  cursor: default;
+}
+
+.spell-slot.correct {
+  border-color: var(--green);
+  background: var(--green-light);
+  color: var(--green);
+}
+
+.spell-slot.wrong {
+  border-color: var(--danger);
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.hard-box-wrap {
+  margin: 18px auto 8px;
+  max-width: 520px;
+}
+
+.hard-display {
+  width: 100%;
+  min-height: 56px;
+  padding: 12px 16px;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-align: center;
+  border-radius: 14px;
+  border: 2px solid var(--line);
+  background: var(--surface-muted);
+  color: var(--text);
+  user-select: none;
+}
+
+.hard-display.correct {
+  border-color: var(--green);
+  background: var(--green-light);
+  color: var(--green);
+}
+
+.hard-display.wrong {
+  border-color: var(--danger);
+  background: var(--danger-light);
+  color: var(--danger);
+}
+
+.spell-feedback {
+  min-height: 28px;
+  margin-top: 12px;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.spell-feedback.ok {
+  color: var(--green);
+}
+
+.spell-feedback.err {
+  color: var(--danger);
+}
+
+.spell-actions {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+
+.spell-act-btn {
+  padding: 12px 22px;
+  font-size: 17px;
+  font-weight: 700;
+  border-radius: 12px;
+  border: 0;
+  cursor: pointer;
+}
+
+.btn-check {
+  background: var(--green);
+  color: #fff;
+}
+
+.btn-next {
+  background: var(--main);
+  color: #fff;
+}
+
+/* 数据维护页 */
+.spell-enable-wrap {
+  margin-bottom: 10px;
+}
+
+.spell-enable-wrap small {
+  margin-bottom: 6px;
+}
+
+.count-label {
+  font-weight: normal;
+  color: var(--sub);
+  font-size: 15px;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--card);
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  border: 1px solid var(--line);
+}
+
+.item-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.item .t {
+  font-size: 19px;
+  font-weight: 600;
+  word-break: break-word;
+}
+
+.item .n {
+  color: var(--sub);
+  font-size: 14px;
+  margin-top: 3px;
+}
+
+.item-actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.item .edit-btn {
+  border: 0;
+  background: var(--main-light);
+  color: var(--main);
+  font-size: 15px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.item .renew-btn {
+  border: 0;
+  background: var(--amber-light);
+  color: var(--amber);
+  font-size: 15px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.item .save-btn {
+  border: 0;
+  background: var(--green-light);
+  color: var(--green);
+  font-size: 15px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.item .cancel-btn {
+  border: 0;
+  background: #f0f2f5;
+  color: var(--sub);
+  font-size: 15px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.item .del-btn {
+  border: 0;
+  background: var(--danger-light);
+  color: var(--danger);
+  font-size: 15px;
+  padding: 8px 14px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.edit-inputs {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.edit-inputs input {
+  flex: 1;
+  min-width: 140px;
+  padding: 8px 10px;
+  font-size: 16px;
+}

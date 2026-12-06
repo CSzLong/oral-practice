@@ -1,0 +1,258 @@
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 14px;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.toolbar-info {
+  font-size: 15px;
+  color: var(--sub);
+}
+
+.toolbar-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.toggle-btn {
+  border: 1px solid var(--line);
+  background: var(--card);
+  color: var(--text);
+  padding: 9px 14px;
+  border-radius: 12px;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+.toggle-btn.on {
+  background: var(--main-light);
+  color: var(--main);
+  border-color: var(--main);
+  font-weight: 600;
+}
+
+.card {
+  background: var(--card);
+  border-radius: 20px;
+  padding: 24px 20px;
+  margin-bottom: 16px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+
+.panel {
+  background: var(--card);
+  border-radius: 16px;
+  padding: 18px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow-soft);
+}
+
+.primary-big-btn {
+  width: 100%;
+  padding: 22px;
+  font-size: 26px;
+  font-weight: 700;
+  color: #fff;
+  background: var(--main);
+  border: 0;
+  border-radius: 20px;
+  cursor: pointer;
+  margin-top: 8px;
+  box-shadow: var(--shadow-primary);
+}
+
+.primary-big-btn:active {
+  opacity: 0.85;
+  transform: scale(0.995);
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.btn {
+  flex: 1;
+  min-width: 120px;
+  padding: 13px 16px;
+  font-size: 17px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--main);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-outline {
+  background: var(--card);
+  color: var(--text);
+  border: 1px solid var(--line);
+  font-weight: 500;
+}
+
+.btn-danger-outline {
+  background: var(--card);
+  color: var(--danger);
+  border: 1px solid #f5c2c0;
+  font-weight: 500;
+}
+
+.seg {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+
+.seg button {
+  flex: 1;
+  min-width: 110px;
+  padding: 13px 8px;
+  font-size: 17px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--card);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.seg button.active {
+  background: var(--main);
+  color: #fff;
+  border-color: var(--main);
+  font-weight: 700;
+}
+
+.badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 700;
+  vertical-align: middle;
+}
+
+.badge-new {
+  background: var(--amber-light);
+  color: var(--amber);
+  border: 1px solid #f4cf97;
+}
+
+.badge-old {
+  background: var(--surface-soft);
+  color: var(--sub);
+}
+
+.tip {
+  text-align: center;
+  color: var(--sub);
+  padding: 30px 0;
+  font-size: 17px;
+}
+
+.msg {
+  color: var(--green);
+  font-size: 15px;
+  margin-top: 8px;
+  min-height: 1.4em;
+}
+
+.msg.err {
+  color: var(--danger);
+}
+
+.custom-kbd {
+  background: var(--card);
+  border-radius: 18px;
+  padding: 14px;
+  box-shadow: var(--shadow-card);
+  user-select: none;
+}
+
+.kbd-row {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.kbd-row:last-child {
+  margin-bottom: 0;
+}
+
+.kbd-row-10 {
+  grid-template-columns: repeat(10, 1fr);
+}
+
+.kbd-row-9 {
+  grid-template-columns: repeat(9, 1fr);
+  padding: 0 4%;
+}
+
+.kbd-row-7 {
+  grid-template-columns: repeat(7, 1fr);
+  padding: 0 12%;
+}
+
+.kbd-row-ctrl {
+  grid-template-columns: 1.4fr 1fr 1fr 1fr;
+  margin-top: 4px;
+}
+
+@media (max-width: 600px) {
+  .kbd-row-9 {
+    padding: 0;
+  }
+  .kbd-row-7 {
+    padding: 0;
+  }
+  .kbd-row {
+    gap: 5px;
+  }
+  .kbd-row-ctrl {
+    grid-template-columns: 1.35fr 0.9fr 0.9fr 0.85fr;
+  }
+}
+
+.key-btn {
+  padding: 13px 4px;
+  font-size: 20px;
+  font-weight: 700;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-muted);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.key-btn:active {
+  background: var(--main-light);
+  border-color: var(--main);
+  color: var(--main);
+}
+
+.key-ctrl {
+  padding: 12px 8px;
+  font-size: 16px;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface-soft);
+  color: var(--text);
+  cursor: pointer;
+}
+
+.key-ctrl.active-case {
+  background: var(--main);
+  color: #fff;
+  border-color: var(--main);
+}

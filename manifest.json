@@ -1,0 +1,11 @@
+{
+  "name": "英语口语与单词练习",
+  "short_name": "口语练习",
+  "description": "句式、连接词与单词随机组合练习及 20 词认读小工具",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f7fb",
+  "theme_color": "#4f7cff",
+  "icons": []
+}

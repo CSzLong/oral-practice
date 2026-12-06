@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+  <meta name="theme-color" content="#4f7cff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="口语练习">
+  <link rel="manifest" href="./manifest.json">
+  <title>英语口语与单词练习</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --main: #4f7cff;
+      --main-light: #eef3ff;
+      --green: #22a05b;
+      --green-light: #eaf8f0;
+      --danger: #d93025;
+      --danger-light: #ffeaea;
+      --text: #1f2329;
+      --sub: #7a828e;
+      --line: #e3e7ef;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Roboto", "Helvetica Neue", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding-bottom: 40px;
+    }
+
+    nav {
+      display: flex;
+      background: var(--card);
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    nav button {
+      flex: 1;
+      padding: 18px 8px;
+      font-size: 19px;
+      border: 0;
+      background: none;
+      color: var(--sub);
+      cursor: pointer;
+    }
+    nav button.active {
+      color: var(--main);
+      font-weight: 700;
+      border-bottom: 3px solid var(--main);
+    }
+
+    .page {
+      display: none;
+      padding: 20px;
+      max-width: 960px;
+      margin: 0 auto;
+    }
+    .page.active {
+      display: block;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 16px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .toolbar-info {
+      font-size: 15px;
+      color: var(--sub);
+    }
+    .toggle-btn {
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 12px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    .toggle-btn.on {
+      background: var(--main-light);
+      color: var(--main);
+      border-color: var(--main);
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 20px;
+      padding: 26px 24px;
+      margin-bottom: 16px;
+      text-align: center;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+    .cards-pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 600px) {
+      .cards-pair {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+    }
+    .label {
+      font-size: 15px;
+      color: var(--sub);
+      margin-bottom: 8px;
+      letter-spacing: 1px;
+    }
+    .big {
+      font-size: 42px;
+      font-weight: 700;
+      line-height: 1.25;
+      word-break: break-word;
+    }
+    .card-mid .big {
+      color: var(--main);
+    }
+    .note {
+      font-size: 20px;
+      color: var(--sub);
+      margin-top: 8px;
+      min-height: 1.3em;
+    }
+    .hide-notes .note,
+    .hide-notes .word-note {
+      visibility: hidden;
+    }
+
+    .primary-big-btn {
+      width: 100%;
+      padding: 24px;
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      background: var(--main);
+      border: 0;
+      border-radius: 20px;
+      cursor: pointer;
+      margin-top: 8px;
+      box-shadow: 0 4px 14px rgba(79, 124, 255, 0.28);
+    }
+    .primary-big-btn:active {
+      opacity: 0.85;
+      transform: scale(0.995);
+    }
+
+    .word-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+    @media (max-width: 768px) {
+      .word-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+    @media (max-width: 500px) {
+      .word-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+    .word-tile {
+      background: var(--card);
+      border: 2px solid transparent;
+      border-radius: 16px;
+      padding: 20px 12px;
+      text-align: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      cursor: pointer;
+      user-select: none;
+      position: relative;
+      transition: all 0.15s;
+    }
+    .word-tile .idx {
+      position: absolute;
+      top: 8px;
+      left: 10px;
+      font-size: 13px;
+      color: var(--sub);
+    }
+    .word-tile .check-mark {
+      position: absolute;
+      top: 8px;
+      right: 10px;
+      font-size: 16px;
+      color: var(--green);
+      display: none;
+    }
+    .word-tile .word-main {
+      font-size: 26px;
+      font-weight: 700;
+      margin-top: 6px;
+      word-break: break-word;
+    }
+    .word-tile .word-note {
+      font-size: 15px;
+      color: var(--sub);
+      margin-top: 6px;
+      min-height: 1.2em;
+    }
+    .word-tile.done {
+      background: var(--green-light);
+      border-color: var(--green);
+    }
+    .word-tile.done .word-main {
+      color: var(--green);
+    }
+    .word-tile.done .check-mark {
+      display: block;
+    }
+
+    .seg {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .seg button {
+      flex: 1;
+      padding: 14px 8px;
+      font-size: 18px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: var(--card);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .seg button.active {
+      background: var(--main);
+      color: #fff;
+      border-color: var(--main);
+      font-weight: 700;
+    }
+
+    .panel {
+      background: var(--card);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+    h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+    small {
+      color: var(--sub);
+      display: block;
+      margin-bottom: 10px;
+      font-size: 14px;
+    }
+    code {
+      background: #eef1f6;
+      padding: 2px 6px;
+      border-radius: 6px;
+    }
+    textarea, input[type="text"] {
+      width: 100%;
+      font-size: 17px;
+      padding: 12px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      font-family: inherit;
+      background: #fafbfd;
+    }
+    textarea {
+      height: 110px;
+      resize: vertical;
+    }
+    .row {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      flex: 1;
+      min-width: 120px;
+      padding: 13px 16px;
+      font-size: 17px;
+      border: 0;
+      border-radius: 12px;
+      background: var(--main);
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-outline {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--line);
+      font-weight: 500;
+    }
+    .btn-danger-outline {
+      background: var(--card);
+      color: var(--danger);
+      border: 1px solid #f5c2c0;
+      font-weight: 500;
+    }
+    .msg {
+      color: var(--green);
+      font-size: 15px;
+      margin-top: 8px;
+      min-height: 1.4em;
+    }
+
+    .item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--card);
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 8px;
+      border: 1px solid var(--line);
+    }
+    .item-info {
+      flex: 1;
+      min-width: 0;
+    }
+    .item .t {
+      font-size: 19px;
+      font-weight: 600;
+      word-break: break-word;
+    }
+    .item .n {
+      color: var(--sub);
+      font-size: 15px;
+      margin-top: 2px;
+    }
+    .item-actions {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .item .edit-btn {
+      border: 0;
+      background: var(--main-light);
+      color: var(--main);
+      font-size: 15px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .item .del-btn {
+      border: 0;
+      background: var(--danger-light);
+      color: var(--danger);
+      font-size: 15px;
+      padding: 8px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+    }
+    .edit-inputs {
+      flex: 1;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .edit-inputs input {
+      flex: 1;
+      min-width: 140px;
+      padding: 8px 10px;
+      font-size: 16px;
+    }
+    .tip {
+      text-align: center;
+      color: var(--sub);
+      padding: 30px 0;
+      font-size: 17px;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <button id="tab-p1" class="active" onclick="showTab('p1')">句式练习</button>
+  <button id="tab-p2" onclick="showTab('p2')">20词认读</button>
+  <button id="tab-manage" onclick="showTab('manage')">维护数据</button>
+</nav>
+
+<div id="p1" class="page active">
+  <div class="toolbar">
+    <span class="toolbar-info" id="db-status">正在初始化本地题库...</span>
+    <button id="btn-note-p1" class="toggle-btn on" onclick="toggleNotes()">显示中文备注：开</button>
+  </div>
+
+  <div id="p1-cards">
+    <div class="card">
+      <div class="label">句式</div>
+      <div class="big" id="p-text">—</div>
+      <div class="note" id="p-note"></div>
+    </div>
+
+    <div class="cards-pair">
+      <div class="card card-mid">
+        <div class="label">连接词</div>
+        <div class="big" id="m-text">—</div>
+        <div class="note" id="m-note"></div>
+      </div>
+      <div class="card">
+        <div class="label">单词</div>
+        <div class="big" id="w-text">—</div>
+        <div class="note" id="w-note"></div>
+      </div>
+    </div>
+  </div>
+
+  <button class="primary-big-btn" onclick="nextSentence()">下一个 ➜</button>
+  <div class="tip" id="p1-empty-tip" style="display:none">当前表数据为空，请先到「维护数据」中添加内容</div>
+</div>
+
+<div id="p2" class="page">
+  <div class="toolbar">
+    <span class="toolbar-info" id="p2-status">点击卡片可标记已读</span>
+    <button id="btn-note-p2" class="toggle-btn on" onclick="toggleNotes()">显示中文备注：开</button>
+  </div>
+
+  <div id="word-grid" class="word-grid"></div>
+  <div class="tip" id="p2-empty-tip" style="display:none">单词表为空，请先到「维护数据」中添加单词</div>
+
+  <button class="primary-big-btn" onclick="nextTwentyWords()">换一批（重新随机 20 个）</button>
+</div>
+
+<div id="manage" class="page">
+  <div class="seg">
+    <button id="seg-patterns" class="active" onclick="setTable('patterns')">句式表</button>
+    <button id="seg-mids" onclick="setTable('mids')">连接词表</button>
+    <button id="seg-words" onclick="setTable('words')">单词表</button>
+  </div>
+
+  <div class="panel">
+    <h3>批量添加（每行一条）</h3>
+    <small id="format-hint">格式：<code>内容 | 备注(可选)</code>，例如 <code>I see ___ . | 我看见……</code>（按 <code>Enter</code> 直接保存，<code>Shift+Enter</code> 换行）</small>
+    <textarea id="input" placeholder="每行一条，支持一次粘贴多行；按回车直接保存"></textarea>
+    <div class="row">
+      <button id="btn-save-data" class="btn" onclick="addItems()">保存数据</button>
+    </div>
+    <div class="msg" id="msg"></div>
+  </div>
+
+  <div class="panel">
+    <h3>已有数据 <span id="count" style="font-weight:normal;color:var(--sub);font-size:15px;"></span></h3>
+    <div id="list"></div>
+  </div>
+
+  <div class="panel">
+    <h3>数据文件备份与恢复</h3>
+    <small>数据自动保存在当前设备的本地存储中；也可导出为题库备份文件随时迁移或恢复。</small>
+    <div class="row">
+      <button class="btn btn-outline" onclick="exportSqliteFile()">导出题库备份</button>
+      <button class="btn btn-outline" onclick="document.getElementById('import-sqlite').click()">导入题库备份</button>
+      <button class="btn btn-danger-outline" onclick="clearAllTables()">清空全部数据</button>
+    </div>
+    <input type="file" id="import-sqlite" accept=".sqlite,.db,application/octet-stream" style="display:none" onchange="importSqliteFile(event)">
+  </div>
+</div>
+
+<script>
+  const TABLES = new Set(['patterns', 'mids', 'words']);
+  const IDB_NAME = 'OralPracticeSqliteIDB';
+  const IDB_STORE = 'sqliteStore';
+  const IDB_KEY = 'practice_db_bytes';
+
+  const LOCAL_BASE = './';
+  const CDN_BASE = 'https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.10.3/';
+
+  const SCHEMA_SQL = `
+    CREATE TABLE IF NOT EXISTS patterns (
+                                          id INTEGER PRIMARY KEY AUTOINCREMENT,
+                                          text TEXT NOT NULL,
+                                          note TEXT DEFAULT ''
+    );
+    CREATE TABLE IF NOT EXISTS mids (
+                                      id INTEGER PRIMARY KEY AUTOINCREMENT,
+                                      text TEXT NOT NULL,
+                                      note TEXT DEFAULT ''
+    );
+    CREATE TABLE IF NOT EXISTS words (
+                                       id INTEGER PRIMARY KEY AUTOINCREMENT,
+                                       text TEXT NOT NULL,
+                                       note TEXT DEFAULT ''
+    );
+  `;
+
+  let SQL = null;
+  let db = null;
+  let currentTable = 'patterns';
+  let showNotes = true;
+  let lastPicked = { p: null, m: null, w: null };
+  let currentTwenty = [];
+  let editingId = null;
+
+  const $ = id => document.getElementById(id);
+
+  function assertTable(t) {
+    if (!TABLES.has(t)) throw new Error('非法表名');
+  }
+
+  function loadScript(src) {
+    return new Promise((resolve, reject) => {
+      const s = document.createElement('script');
+      s.src = src;
+      s.onload = () => resolve(src);
+      s.onerror = () => reject(new Error('加载失败: ' + src));
+      document.head.appendChild(s);
+    });
+  }
+
+  async function resolveSqlJs() {
+    if (typeof initSqlJs === 'function') {
+      return { initFn: initSqlJs, base: LOCAL_BASE, mode: '本地离线' };
+    }
+    try {
+      await loadScript(LOCAL_BASE + 'sql-wasm.js');
+      if (typeof initSqlJs === 'function') {
+        return { initFn: initSqlJs, base: LOCAL_BASE, mode: '本地离线' };
+      }
+    } catch (_) {}
+
+    if (navigator.onLine) {
+      await loadScript(CDN_BASE + 'sql-wasm.js');
+      return { initFn: initSqlJs, base: CDN_BASE, mode: '在线备用' };
+    }
+
+    throw new Error('离线状态下未找到本地引擎文件（sql-wasm.js / sql-wasm.wasm）');
+  }
+
+  function idbGet() {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = () => req.result.createObjectStore(IDB_STORE);
+      req.onsuccess = () => {
+        const tx = req.result.transaction(IDB_STORE, 'readonly');
+        const getReq = tx.objectStore(IDB_STORE).get(IDB_KEY);
+        getReq.onsuccess = () => resolve(getReq.result || null);
+        getReq.onerror = () => reject(getReq.error);
+      };
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  function idbPut(bytes) {
+    return new Promise((resolve, reject) => {
+      const req = indexedDB.open(IDB_NAME, 1);
+      req.onupgradeneeded = () => req.result.createObjectStore(IDB_STORE);
+      req.onsuccess = () => {
+        const tx = req.result.transaction(IDB_STORE, 'readwrite');
+        tx.objectStore(IDB_STORE).put(bytes, IDB_KEY);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => reject(tx.error);
+      };
+      req.onerror = () => reject(req.error);
+    });
+  }
+
+  async function persistDb() {
+    if (!db) return;
+    const binary = db.export();
+    await idbPut(binary);
+  }
+
+  function queryRows(sql, params = []) {
+    const stmt = db.prepare(sql);
+    stmt.bind(params);
+    const rows = [];
+    while (stmt.step()) {
+      rows.push(stmt.getAsObject());
+    }
+    stmt.free();
+    return rows;
+  }
+
+  function pickRandomFromTable(table, excludeId) {
+    assertTable(table);
+    if (excludeId) {
+      const filtered = queryRows(
+              `SELECT id, text, note FROM ${table} WHERE id != ? ORDER BY RANDOM() LIMIT 1`,
+              [excludeId]
+      );
+      if (filtered.length > 0) return filtered[0];
+    }
+    const fallback = queryRows(`SELECT id, text, note FROM ${table} ORDER BY RANDOM() LIMIT 1`);
+    return fallback[0] || null;
+  }
+
+  function registerServiceWorker() {
+    if (!('serviceWorker' in navigator)) return;
+    if (location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+      return;
+    }
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
+  async function initApp() {
+    registerServiceWorker();
+    const { initFn, base, mode } = await resolveSqlJs();
+    SQL = await initFn({
+      locateFile: file => `${base}${file}`
+    });
+
+    const savedBytes = await idbGet();
+    if (savedBytes && savedBytes.length > 0) {
+      db = new SQL.Database(new Uint8Array(savedBytes));
+      db.run(SCHEMA_SQL);
+    } else {
+      db = new SQL.Database();
+      db.run(SCHEMA_SQL);
+      await persistDb();
+    }
+
+    const netLabel = navigator.onLine ? '在线' : '离线模式';
+    $('db-status').textContent = `已就绪（${netLabel} · ${mode}引擎 · 纯随机组合，请孩子分辨搭配是否合理）`;
+    nextSentence();
+  }
+
+  window.addEventListener('online', () => {
+    if (db) $('db-status').textContent = $('db-status').textContent.replace('离线模式', '在线');
+  });
+  window.addEventListener('offline', () => {
+    if (db) $('db-status').textContent = $('db-status').textContent.replace('在线', '离线模式');
+  });
+
+  function showTab(tab) {
+    for (const t of ['p1', 'p2', 'manage']) {
+      $(t).classList.toggle('active', t === tab);
+      $('tab-' + t).classList.toggle('active', t === tab);
+    }
+    if (!db) return;
+    if (tab === 'manage') {
+      editingId = null;
+      loadList();
+    } else if (tab === 'p2' && currentTwenty.length === 0) {
+      nextTwentyWords();
+    }
+  }
+
+  function toggleNotes() {
+    showNotes = !showNotes;
+    const label = '显示中文备注：' + (showNotes ? '开' : '关');
+    $('btn-note-p1').textContent = label;
+    $('btn-note-p2').textContent = label;
+    $('btn-note-p1').classList.toggle('on', showNotes);
+    $('btn-note-p2').classList.toggle('on', showNotes);
+    $('p1-cards').classList.toggle('hide-notes', !showNotes);
+    $('word-grid').classList.toggle('hide-notes', !showNotes);
+  }
+
+  function nextSentence() {
+    if (!db) return;
+    const p = pickRandomFromTable('patterns', lastPicked.p);
+    const m = pickRandomFromTable('mids', lastPicked.m);
+    const w = pickRandomFromTable('words', lastPicked.w);
+
+    const allEmpty = !p && !m && !w;
+    $('p1-empty-tip').style.display = allEmpty ? 'block' : 'none';
+
+    $('p-text').textContent = p ? p.text : '（句式表为空）';
+    $('p-note').textContent = p ? p.note : '';
+
+    $('m-text').textContent = m ? m.text : '（连接词表为空）';
+    $('m-note').textContent = m ? m.note : '';
+
+    $('w-text').textContent = w ? w.text : '（单词表为空）';
+    $('w-note').textContent = w ? w.note : '';
+
+    lastPicked.p = p ? p.id : null;
+    lastPicked.m = m ? m.id : null;
+    lastPicked.w = w ? w.id : null;
+  }
+
+  function nextTwentyWords() {
+    if (!db) return;
+    const rows = queryRows('SELECT id, text, note FROM words ORDER BY RANDOM() LIMIT 20');
+    if (rows.length === 0) {
+      currentTwenty = [];
+      $('word-grid').innerHTML = '';
+      $('p2-empty-tip').style.display = 'block';
+      $('p2-status').textContent = '单词表为空';
+      return;
+    }
+    $('p2-empty-tip').style.display = 'none';
+    currentTwenty = rows.map(item => ({ item, done: false }));
+    renderTwentyWords();
+  }
+
+  function renderTwentyWords() {
+    const grid = $('word-grid');
+    grid.innerHTML = '';
+    const total = currentTwenty.length;
+    const doneCount = currentTwenty.filter(x => x.done).length;
+    const totalInDb = queryRows('SELECT COUNT(*) AS cnt FROM words')[0]?.cnt || 0;
+    const extraHint = totalInDb < 20 ? `（单词表共 ${totalInDb} 词）` : '';
+    $('p2-status').textContent = `点击卡片标记已读：${doneCount} / ${total} ${extraHint}`;
+
+    currentTwenty.forEach((entry, idx) => {
+      const tile = document.createElement('div');
+      tile.className = 'word-tile' + (entry.done ? ' done' : '');
+      tile.onclick = () => {
+        entry.done = !entry.done;
+        renderTwentyWords();
+      };
+
+      const num = document.createElement('span');
+      num.className = 'idx';
+      num.textContent = idx + 1;
+
+      const check = document.createElement('span');
+      check.className = 'check-mark';
+      check.textContent = '✓';
+
+      const main = document.createElement('div');
+      main.className = 'word-main';
+      main.textContent = entry.item.text;
+
+      const note = document.createElement('div');
+      note.className = 'word-note';
+      note.textContent = entry.item.note || '';
+
+      tile.append(num, check, main, note);
+      grid.appendChild(tile);
+    });
+  }
+
+  function setTable(t) {
+    assertTable(t);
+    currentTable = t;
+    editingId = null;
+    for (const name of ['patterns', 'mids', 'words']) {
+      $('seg-' + name).classList.toggle('active', name === t);
+    }
+    const hints = {
+      patterns: '格式：<code>内容 | 备注(可选)</code>，例如 <code>I see ___ . | 我看见……</code>（按 <code>Enter</code> 直接保存，<code>Shift+Enter</code> 换行）',
+      mids: '格式：<code>内容 | 备注(可选)</code>，例如 <code>my | 我的</code>（按 <code>Enter</code> 直接保存，<code>Shift+Enter</code> 换行）',
+      words: '格式：<code>内容 | 备注(可选)</code>，例如 <code>apple | 苹果</code>（按 <code>Enter</code> 直接保存，<code>Shift+Enter</code> 换行）'
+    };
+    $('format-hint').innerHTML = hints[t];
+    $('msg').textContent = '';
+    loadList();
+  }
+
+  async function addItems() {
+    assertTable(currentTable);
+    const lines = $('input').value.split('\n');
+    const parsed = [];
+    for (const line of lines) {
+      const trimmed = line.trim();
+      if (!trimmed) continue;
+      const sep = trimmed.indexOf('|');
+      if (sep < 0) {
+        parsed.push([trimmed, '']);
+      } else {
+        const text = trimmed.slice(0, sep).trim();
+        const note = trimmed.slice(sep + 1).trim();
+        if (text) parsed.push([text, note]);
+      }
+    }
+    if (parsed.length === 0) {
+      $('msg').style.color = 'var(--danger)';
+      $('msg').textContent = '请先输入内容';
+      return;
+    }
+
+    db.run('BEGIN TRANSACTION');
+    try {
+      const stmt = db.prepare(`INSERT INTO ${currentTable} (text, note) VALUES (?, ?)`);
+      for (const [text, note] of parsed) {
+        stmt.run([text, note]);
+      }
+      stmt.free();
+      db.run('COMMIT');
+    } catch (e) {
+      db.run('ROLLBACK');
+      alert('保存失败：' + e.message);
+      return;
+    }
+
+    await persistDb();
+    $('input').value = '';
+    $('msg').style.color = 'var(--green)';
+    $('msg').textContent = `已保存 ${parsed.length} 条 ✓`;
+    loadList();
+  }
+
+  function loadList() {
+    assertTable(currentTable);
+    const rows = queryRows(`SELECT id, text, note FROM ${currentTable} ORDER BY id DESC`);
+    $('count').textContent = `（共 ${rows.length} 条）`;
+    const box = $('list');
+    box.innerHTML = '';
+
+    if (rows.length === 0) {
+      box.innerHTML = '<div class="tip" style="padding:16px 0;">暂无数据</div>';
+      return;
+    }
+
+    for (const r of rows) {
+      const div = document.createElement('div');
+      div.className = 'item';
+
+      if (editingId === r.id) {
+        const inputs = document.createElement('div');
+        inputs.className = 'edit-inputs';
+
+        const inText = document.createElement('input');
+        inText.type = 'text';
+        inText.value = r.text;
+
+        const inNote = document.createElement('input');
+        inNote.type = 'text';
+        inNote.value = r.note || '';
+
+        inputs.append(inText, inNote);
+
+        const actions = document.createElement('div');
+        actions.className = 'item-actions';
+
+        const saveBtn = document.createElement('button');
+        saveBtn.className = 'edit-btn';
+        saveBtn.style.background = 'var(--green-light)';
+        saveBtn.style.color = 'var(--green)';
+        saveBtn.textContent = '保存';
+        const commitEdit = async () => {
+          const nextText = inText.value.trim();
+          if (!nextText) {
+            alert('内容不能为空');
+            return;
+          }
+          db.run(`UPDATE ${currentTable} SET text = ?, note = ? WHERE id = ?`, [
+            nextText,
+            inNote.value.trim(),
+            r.id
+          ]);
+          await persistDb();
+          editingId = null;
+          loadList();
+        };
+        saveBtn.onclick = commitEdit;
+        inText.addEventListener('keydown', e => {
+          if (e.key === 'Enter' && !e.isComposing) {
+            e.preventDefault();
+            commitEdit();
+          }
+        });
+        inNote.addEventListener('keydown', e => {
+          if (e.key === 'Enter' && !e.isComposing) {
+            e.preventDefault();
+            commitEdit();
+          }
+        });
+
+        const cancelBtn = document.createElement('button');
+        cancelBtn.className = 'del-btn';
+        cancelBtn.style.background = '#f0f2f5';
+        cancelBtn.style.color = 'var(--sub)';
+        cancelBtn.textContent = '取消';
+        cancelBtn.onclick = () => {
+          editingId = null;
+          loadList();
+        };
+
+        actions.append(saveBtn, cancelBtn);
+        div.append(inputs, actions);
+      } else {
+        const info = document.createElement('div');
+        info.className = 'item-info';
+
+        const t = document.createElement('div');
+        t.className = 't';
+        t.textContent = r.text;
+
+        const n = document.createElement('div');
+        n.className = 'n';
+        n.textContent = r.note || '';
+
+        info.append(t, n);
+
+        const actions = document.createElement('div');
+        actions.className = 'item-actions';
+
+        const editBtn = document.createElement('button');
+        editBtn.className = 'edit-btn';
+        editBtn.textContent = '编辑';
+        editBtn.onclick = () => {
+          editingId = r.id;
+          loadList();
+        };
+
+        const delBtn = document.createElement('button');
+        delBtn.className = 'del-btn';
+        delBtn.textContent = '删除';
+        delBtn.onclick = async () => {
+          if (!confirm(`确定删除「${r.text}」吗？`)) return;
+          db.run(`DELETE FROM ${currentTable} WHERE id = ?`, [r.id]);
+          await persistDb();
+          loadList();
+        };
+
+        actions.append(editBtn, delBtn);
+        div.append(info, actions);
+      }
+
+      box.appendChild(div);
+    }
+  }
+
+  function exportSqliteFile() {
+    if (!db) return;
+    const binary = db.export();
+    const blob = new Blob([binary], { type: 'application/x-sqlite3' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const dateStr = new Date().toISOString().slice(0, 10);
+    a.href = url;
+    a.download = `practice-${dateStr}.sqlite`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function importSqliteFile(event) {
+    const file = event.target.files[0];
+    if (!file || !SQL) return;
+    const reader = new FileReader();
+    reader.onload = async e => {
+      try {
+        const buf = new Uint8Array(e.target.result);
+        const candidate = new SQL.Database(buf);
+        const tables = candidate.exec("SELECT name FROM sqlite_master WHERE type='table'");
+        const names = new Set((tables[0]?.values || []).flat());
+        if (!names.has('patterns') || !names.has('mids') || !names.has('words')) {
+          alert('该备份文件中缺少必要的表结构。');
+          candidate.close();
+          return;
+        }
+        if (!confirm('确认导入该备份文件？将覆盖当前设备中的数据。')) {
+          candidate.close();
+          return;
+        }
+        if (db) db.close();
+        db = candidate;
+        await persistDb();
+        editingId = null;
+        loadList();
+        nextSentence();
+        nextTwentyWords();
+        alert('导入成功！');
+      } catch (err) {
+        alert('导入失败：' + err.message);
+      } finally {
+        event.target.value = '';
+      }
+    };
+    reader.readAsArrayBuffer(file);
+  }
+
+  async function clearAllTables() {
+    if (!db) return;
+    if (!confirm('确定要清空句式表、连接词表和单词表中的所有数据吗？此操作不可撤销。')) return;
+    db.run('DELETE FROM patterns; DELETE FROM mids; DELETE FROM words;');
+    await persistDb();
+    editingId = null;
+    lastPicked = { p: null, m: null, w: null };
+    currentTwenty = [];
+    loadList();
+    nextSentence();
+    alert('已清空全部数据');
+  }
+
+  $('input').addEventListener('keydown', e => {
+    if (e.key === 'Enter' && !e.shiftKey && !e.isComposing) {
+      e.preventDefault();
+      $('btn-save-data').click();
+    }
+  });
+
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' || e.shiftKey || e.isComposing) return;
+    const onManagePage = $('manage').classList.contains('active');
+    if (!onManagePage) return;
+
+    const activeEl = document.activeElement;
+    const tag = activeEl ? activeEl.tagName : '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'BUTTON') return;
+    e.preventDefault();
+    $('btn-save-data').click();
+  });
+
+  initApp().catch(err => {
+    $('db-status').textContent = '题库加载失败：' + err.message;
+  });
+</script>
+</body>
+</html>
